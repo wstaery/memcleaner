@@ -1,0 +1,19 @@
+[package]
+name = "memcleaner"
+version = "0.2.0"
+edition = "2024"
+description = "轻量级 Windows 内存整理工具（WMC 基准 + 软媒特性），Rust + GPUI"
+
+[dependencies]
+gpui = "0.3"
+gpui_platform = "0.3"
+
+# gpui-macros 0.3.0 用了 nightly 阶段才稳定的 trim_prefix，这里用本地副本改为等价写法
+[patch.crates-io]
+gpui-macros = { path = "vendor/gpui-macros" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
