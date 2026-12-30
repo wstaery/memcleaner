@@ -4,7 +4,7 @@ use std::time::{Duration, Instant};
 
 use gpui::{
     canvas, div, hsla, img, point, prelude::*, px, rgb, rgba, svg, BoxShadow, Context, Div,
-    FontWeight, MouseButton, PathBuilder, Render, Window,
+    FontWeight, PathBuilder, Render, Window, WindowControlArea,
 };
 
 use crate::model::{self, fmt_bytes, fmt_mb, Area, RunResult, Settings};
@@ -621,30 +621,47 @@ impl Render for MemApp {
             .border_color(rgb(BORDER))
             .child(
                 // 标题栏图标：与任务栏/exe 同一个图标
-                img("icons/app.png").size(px(22.0)).rounded_md(),
+                div()
+                    .h_full()
+                    .flex()
+                    .items_center()
+                    .window_control_area(WindowControlArea::Drag)
+                    .child(img("icons/app.png").size(px(22.0)).rounded_md()),
             )
             .child(
                 div()
-                    .text_sm()
-                    .text_color(rgb(TEXT))
-                    .font_weight(FontWeight::SEMIBOLD)
-                    .child("MemCleaner"),
+                    .h_full()
+                    .flex()
+                    .items_center()
+                    .window_control_area(WindowControlArea::Drag)
+                    .child(
+                        div()
+                            .text_sm()
+                            .text_color(rgb(TEXT))
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .child("MemCleaner"),
+                    ),
             )
             .child(
                 div()
-                    .text_xs()
-                    .text_color(rgb(MUTED))
-                    .child("内存整理"),
+                    .h_full()
+                    .flex()
+                    .items_center()
+                    .window_control_area(WindowControlArea::Drag)
+                    .child(
+                        div()
+                            .text_xs()
+                            .text_color(rgb(MUTED))
+                            .child("内存整理"),
+                    ),
             )
-            // 拖动区
+            // 拖动区：Windows 上由 WM_NCHITTEST 返回 HTCAPTION 走系统原生拖动
             .child(
                 div()
                     .id("titlebar-drag")
                     .flex_1()
                     .h_full()
-                    .on_mouse_down(MouseButton::Left, |_, window, _| {
-                        window.start_window_move();
-                    }),
+                    .window_control_area(WindowControlArea::Drag),
             )
             // 置顶（GPUI svg 图标）
             .child(
@@ -1155,7 +1172,7 @@ impl Render for MemApp {
                             .text_color(rgb(MUTED))
                             .child(format!("累计释放 {}", fmt_bytes(self.total_freed.max(0) as u64))),
                     )
-                    .child(div().text_xs().text_color(rgb(MUTED)).child("v0.2.0")),
+                    .child(div().text_xs().text_color(rgb(MUTED)).child("v0.2.1")),
             )
             .child(
                 div()

@@ -1,6 +1,6 @@
 [package]
 name = "memcleaner"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 description = "轻量级 Windows 内存整理工具（WMC 基准 + 软媒特性），Rust + GPUI"
 

@@ -57,13 +57,13 @@ fn main() {
             cx.open_window(
                 WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(bounds)),
-                    // 自绘标题栏，才能把“置顶”按钮放在最小化旁边
+                    // 自绘标题栏，才能把“置顶”按钮放在最小化旁边；
+                    // 拖动交给 window_control_area(WindowControlArea::Drag)（WM_NCHITTEST → HTCAPTION）
                     titlebar: Some(TitlebarOptions {
                         title: Some("MemCleaner".into()),
                         appears_transparent: true,
                         traffic_light_position: None,
                     }),
-                    app_owns_titlebar_drag: true,
                     ..Default::default()
                 },
                 |window, cx| {
